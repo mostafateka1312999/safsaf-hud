@@ -1,0 +1,133 @@
+local Player = game.Players.LocalPlayer
+local CoreGui = game.CoreGui
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+if CoreGui:FindFirstChild("SafsafHUD_Official") then CoreGui.SafsafHUD_Official:Destroy() end
+
+local function Create(class, props, parent)
+    local obj = Instance.new(class)
+    for i, v in pairs(props) do obj[i] = v end
+    if parent then obj.Parent = parent end
+    return obj
+end
+
+local function Notify(title, msg)
+    local NG = Create("ScreenGui", {}, CoreGui)
+    local F = Create("Frame", {Size = UDim2.new(0, 280, 0, 85), Position = UDim2.new(1, 10, 0.85, 0), BackgroundColor3 = Color3.fromRGB(20, 20, 20)}, NG)
+    Create("UICorner", {CornerRadius = UDim.new(0, 8)}, F)
+    Create("UIStroke", {Color = Color3.fromRGB(200, 0, 0), Thickness = 2}, F)
+    Create("TextLabel", {Text = title.."\n"..msg, Size = UDim2.new(1, 0, 1, 0), TextColor3 = Color3.fromRGB(255, 255, 255), BackgroundTransparency = 1, Font = "GothamBold", TextSize = 12, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Center}, F)
+    F:TweenPosition(UDim2.new(1, -290, 0.85, 0), "Out", "Quad", 0.5)
+    task.delay(8, function()
+        if F then F:TweenPosition(UDim2.new(1, 10, 0.85, 0), "In", "Quad", 0.5) task.wait(0.5) NG:Destroy() end
+    end)
+end
+
+local Loader = Create("ScreenGui", {Name = "SafsafLoader"}, CoreGui)
+local LFrame = Create("Frame", {Size = UDim2.new(0, 320, 0, 130), Position = UDim2.new(0.5, -160, 0.5, -65), BackgroundColor3 = Color3.fromRGB(15, 15, 15), BorderSizePixel = 0}, Loader)
+Create("UICorner", {CornerRadius = UDim.new(0, 12)}, LFrame)
+local LTitle = Create("TextLabel", {Text = "منور SAFSAF HUD يا عسل", Size = UDim2.new(1, 0, 0.7, 0), TextColor3 = Color3.fromRGB(220, 0, 0), BackgroundTransparency = 1, TextSize = 22, Font = "GothamBold"}, LFrame)
+local LBarBg = Create("Frame", {Size = UDim2.new(0.9, 0, 0, 8), Position = UDim2.new(0.05, 0, 0.8, 0), BackgroundColor3 = Color3.fromRGB(35, 35, 35), BorderSizePixel = 0}, LFrame)
+Create("UICorner", {CornerRadius = UDim.new(1, 0)}, LBarBg)
+local LBar = Create("Frame", {Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = Color3.fromRGB(220, 0, 0), BorderSizePixel = 0}, LBarBg)
+Create("UICorner", {CornerRadius = UDim.new(1, 0)}, LBar)
+LBar:TweenSize(UDim2.new(1, 0, 1, 0), "Out", "Linear", 2.5)
+task.wait(3.2)
+Loader:Destroy()
+
+Notify("🚀 SAFSAF HUD SYSTEM", "Automatic features enabled successfully:\n• Instant Interact ✅\n• Anti-AFK ✅\n• Auto-Clean UI ✅")
+
+Player.Idled:Connect(function() game:GetService("VirtualUser"):CaptureController() game:GetService("VirtualUser"):ClickButton2(Vector2.new()) end)
+game:GetService("ProximityPromptService").PromptButtonHoldBegan:Connect(function(p) p.HoldDuration = 0 end)
+
+local Main = Create("ScreenGui", {Name = "SafsafHUD_Official"}, CoreGui)
+local Frame = Create("Frame", {Name = "Main", Size = UDim2.new(0, 190, 0, 300), Position = UDim2.new(0.1, 0, 0.3, 0), BackgroundColor3 = Color3.fromRGB(25, 25, 25), ClipsDescendants = true, Active = true, Draggable = true}, Main)
+Create("UICorner", {CornerRadius = UDim.new(0, 12)}, Frame)
+local Stroke = Create("UIStroke", {Color = Color3.fromRGB(200, 0, 0), Thickness = 2}, Frame)
+local Title = Create("TextLabel", {Text = "SAFSAF HUD", Size = UDim2.new(1, 0, 0, 35), BackgroundColor3 = Color3.fromRGB(200, 0, 0), TextColor3 = Color3.fromRGB(255, 255, 255), Font = "GothamBold"}, Frame)
+Create("UICorner", {CornerRadius = UDim.new(0, 10)}, Title)
+local MinBtn = Create("TextButton", {Text = "−", Size = UDim2.new(0, 35, 0, 35), Position = UDim2.new(1, -35, 0, 0), BackgroundTransparency = 1, TextColor3 = Color3.fromRGB(255, 255, 255), TextSize = 20}, Frame)
+local Box = Create("Frame", {Size = UDim2.new(1, 0, 1, -35), Position = UDim2.new(0, 0, 0, 35), BackgroundTransparency = 1}, Frame)
+local SpeedIn = Create("TextBox", {Text = "100", Size = UDim2.new(0.85, 0, 0, 25), Position = UDim2.new(0.075, 0, 0.05, 0), BackgroundColor3 = Color3.fromRGB(40, 40, 40), TextColor3 = Color3.fromRGB(255, 255, 255)}, Box)
+Create("UICorner", {CornerRadius = UDim.new(0, 6)}, SpeedIn)
+
+local states = {speed = false, noclip = false, infjump = false, god = false}
+local isMinimized = false
+
+local function btn(name, pos, call)
+    local b = Create("TextButton", {Text = name, Size = UDim2.new(0.85, 0, 0, 35), Position = UDim2.new(0.075, 0, pos, 0), BackgroundColor3 = Color3.fromRGB(45, 45, 45), TextColor3 = Color3.fromRGB(255, 255, 255), Font = "GothamSemibold", TextSize = 12}, Box)
+    Create("UICorner", {CornerRadius = UDim.new(0, 8)}, b)
+    b.MouseButton1Click:Connect(function() call(b) end)
+end
+
+btn("⚡ Speed: OFF", 0.20, function(b) 
+    states.speed = not states.speed 
+    b.Text = "⚡ Speed: "..(states.speed and "ON" or "OFF") 
+    b.BackgroundColor3 = states.speed and Color3.fromRGB(0,150,0) or Color3.fromRGB(45,45,45) 
+end)
+
+btn("🚀 Safsaf Fly V1", 0.38, function()
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fly-v3-xx-137234"))() end)
+    task.spawn(function() 
+        while true do 
+            for _, v in pairs(CoreGui:GetDescendants()) do 
+                if v:IsA("GuiObject") and not v:IsDescendantOf(Frame) and v.Name:lower():find("tubless") then v.Visible = false end 
+            end 
+            task.wait(0.5) 
+        end 
+    end)
+end)
+
+btn("👻 Noclip: OFF", 0.56, function(b) 
+    states.noclip = not states.noclip 
+    b.Text = "👻 Noclip: "..(states.noclip and "ON" or "OFF") 
+    b.BackgroundColor3 = states.noclip and Color3.fromRGB(0,150,0) or Color3.fromRGB(45,45,45) 
+end)
+
+btn("🦘 Inf Jump: OFF", 0.74, function(b) 
+    states.infjump = not states.infjump 
+    b.Text = "🦘 Inf Jump: "..(states.infjump and "ON" or "OFF") 
+    b.BackgroundColor3 = states.infjump and Color3.fromRGB(0,150,0) or Color3.fromRGB(45,45,45) 
+end)
+
+btn("🛡️ God Mode: OFF", 0.92, function(b)
+    states.god = not states.god 
+    b.Text = "🛡️ God Mode: "..(states.god and "ON" or "OFF") 
+    b.BackgroundColor3 = states.god and Color3.fromRGB(0,150,0) or Color3.fromRGB(45,45,45)
+    task.spawn(function() 
+        while states.god do 
+            if Player.Character and Player.Character:FindFirstChild("Humanoid") then 
+                Player.Character.Humanoid.Health = Player.Character.Humanoid.MaxHealth 
+            end 
+            task.wait(0.1) 
+        end 
+    end)
+end)
+
+MinBtn.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    Box.Visible = not isMinimized
+    Frame:TweenSize(isMinimized and UDim2.new(0, 190, 0, 35) or UDim2.new(0, 190, 0, 300), "Out", "Quad", 0.3, true)
+    MinBtn.Text = isMinimized and "+" or "−"
+end)
+
+UIS.JumpRequest:Connect(function() 
+    if states.infjump and Player.Character and Player.Character:FindFirstChild("Humanoid") then 
+        Player.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping) 
+    end 
+end)
+
+RunService.Stepped:Connect(function()
+    if Player.Character then
+        if states.noclip then 
+            for _, v in pairs(Player.Character:GetDescendants()) do 
+                if v:IsA("BasePart") then v.CanCollide = false end 
+            end 
+        end
+        if states.speed then 
+            local h = Player.Character:FindFirstChild("Humanoid") 
+            if h then h.WalkSpeed = tonumber(SpeedIn.Text) or 16 end 
+        end
+    end
+end)
